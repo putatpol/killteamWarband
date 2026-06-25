@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WARBAND DATASHEET — TEAM SUMMARY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="imperial-banner">
+      <h1>Warband Datasheet</h1>
+      <div class="subtitle">
+        In the grim darkness of the far future, there is only war
+      </div>
+    </div>
+
+    <div class="container">
+      <h2 class="sr-only">สรุปข้อมูลทีมและตัวละครทั้งหมดในเกม</h2>
+
+      <nav class="main-nav" aria-label="เลือกมุมมอง">
+        <button
+          type="button"
+          class="main-nav-btn active"
+          id="nav-datasheet"
+          data-view="datasheet"
+        >
+          ⚜ สรุปทีม / Datasheet
+        </button>
+        <button
+          type="button"
+          class="main-nav-btn"
+          id="nav-rules"
+          data-view="rules"
+        >
+          📜 กฎการเล่น / Rules
+        </button>
+      </nav>
+
+      <div class="hl-settings" id="hl-settings">
+        <button
+          type="button"
+          class="hl-settings-toggle"
+          id="hl-toggle"
+          aria-expanded="false"
+        >
+          <span>⚙ ตั้งค่า Active Playing Tab</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="hl-settings-body">
+          <p class="hl-settings-desc">
+            เลือกทีมที่ต้องการไฮไลท์ แล้วกด «บันทึก» —
+            ค่าจะถูกจำไว้ในเบราว์เซอร์
+          </p>
+          <div class="hl-settings-row">
+            <div class="hl-field">
+              <label><span class="dot dot-red"></span> Attacker</label>
+              <select id="hl-red"></select>
+            </div>
+            <div class="hl-field">
+              <label><span class="dot dot-blue"></span> Defender</label>
+              <select id="hl-blue"></select>
+            </div>
+            <div class="hl-actions">
+              <button type="button" class="hl-btn hl-btn-apply" id="hl-apply">
+                บันทึก
+              </button>
+              <button type="button" class="hl-btn hl-btn-reset" id="hl-reset">
+                รีเซ็ต
+              </button>
+            </div>
+          </div>
+          <div class="hl-toast" id="hl-toast"></div>
+        </div>
+      </div>
+
+      <div class="view-panel active" id="view-datasheet">
+        <div class="team-tabs" id="tabs"></div>
+        <div id="panels"></div>
+      </div>
+
+      <div class="view-panel" id="view-rules">
+        <div class="rules-header">
+          <h2>Kill Team — กฎการเล่น</h2>
+          <p>
+            คู่มือสรุปกฎแบบเป็นขั้นตอน สำหรับเกม Warband 5 ตัว บนสนาม 24×24 นิ้ว
+            ใช้เต๋า D6 เป็นหลัก —
+            อ่านตามลำดับหรือกดลิงก์ด้านล่างเพื่อข้ามไปหัวข้อที่ต้องการ
+          </p>
+        </div>
+
+        <nav class="rules-toc" aria-label="สารบัญกฎการเล่น">
+          <a href="#rule-1">1. โครงสร้างทีม</a>
+          <a href="#rule-2">2. สลับกันเดิน</a>
+          <a href="#rule-3">3. Action Point</a>
+          <a href="#rule-4">4. ที่กำบัง</a>
+          <a href="#rule-5">5. ภารกิจ</a>
+          <a href="#rule-5-secondary">5b. ภารกิจรอง</a>
+          <a href="#rule-6">6. ระบบโจมตี</a>
+          <a href="#rule-7">7. ถอยกลับ</a>
+          <a href="#rule-8">8. ยิงหลายลูก</a>
+          <a href="#rule-9">9. ประเภทอาวุธ</a>
+        </nav>
+
+        <!-- §1 Fireteam -->
+        <section class="rules-section" id="rule-1">
+          <h3 class="rules-section-title">
+            <span class="rules-section-num">1</span>
+            โครงสร้างทีม (The Fireteam)
+          </h3>
+          <p class="rules-intro">
+            แนะนำให้ทัพ
+            <strong>5 ตัว</strong> ประกอบด้วยตัวละครที่มีบทบาทเด่นชัดและต่างกัน
+            เพื่อให้เกิดการสอดประสานงาน (Synergy) กันในทีม
+          </p>
+          <div class="role-grid">
+            <div class="role-card">
+              <h4>Leader</h4>
+              <div class="role-count">1 ตัว</div>
+              <p>
+                หัวหน้าทีม — พลังชีวิตและค่าโจมตีดีที่สุด มีสกิล
+                <strong>Command Action</strong> (สั่งให้เพื่อนใกล้ๆ
+                ขยับหรือยิงฟรี 1 ครั้งในเทิร์นนั้น)
+              </p>
+            </div>
+            <div class="role-card">
+              <h4>Specialist</h4>
+              <div class="role-count">2 ตัว</div>
+              <p>
+                หน่วยเฉพาะกิจ — Heavy/Sniper ยิงแรง ยิงไกล แต่อาจเดินช้า หรือ
+                Support/Medic ฮีลเพื่อน แจกบัฟป้องกัน
+              </p>
+            </div>
+            <div class="role-card">
+              <h4>Line Fighter / Grunt</h4>
+              <div class="role-count">2 ตัว</div>
+              <p>
+                ทหารแถวหน้า สายสมดุล วิ่งไว แข็งแรง
+                เอาไว้ล็อกศัตรูหรือวิ่งไปทำภารกิจ
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- §2 Alternate Activation -->
+        <section class="rules-section" id="rule-2">
+          <h3 class="rules-section-title">
+            <span class="rules-section-num">2</span>
+            ระบบการเดินเกม — สลับกันเดินทีละตัว (Alternate Activation)
+          </h3>
+          <ol class="rules-steps">
+            <li>
+              <strong>Initiative</strong> —
+              ผู้เล่นทอยเต๋าแย่งกันว่าใครได้เริ่มก่อน
+            </li>
+            <li>
+              <strong>ผู้เล่น A</strong> เลือกโมเดลของตัวเอง 1 ตัว
+              ขยับและโจมตีจนจบ
+            </li>
+            <li>
+              <strong>ผู้เล่น B</strong> เลือกโมเดลของตัวเอง 1 ตัว ขยับและโจมตี
+            </li>
+            <li>
+              สลับกันไปเรื่อยๆ จนโมเดลทั้งสองฝ่ายทำงานครบ 5 ตัว =
+              <strong>จบ 1 Round</strong> แล้วเริ่มรอบใหม่
+            </li>
+          </ol>
+        </section>
+
+        <!-- §3 AP -->
+        <section class="rules-section" id="rule-3">
+          <h3 class="rules-section-title">
+            <span class="rules-section-num">3</span>
+            ระบบ Action Point (AP)
+          </h3>
+          <p class="rules-intro">
+            โมเดลแต่ละตัวมี <strong>2 AP ต่อรอบ</strong> —
+            ผู้เล่นเลือกใช้ได้อย่างอิสระ ไม่จำกัดแค่ "เดินแล้วยิง"
+          </p>
+          <div class="ap-grid">
+            <div class="ap-card">
+              <div class="ap-card-head">
+                <span class="ap-card-name">Move</span>
+                <span class="ap-cost">1 AP</span>
+              </div>
+              <p>
+                เดินได้สูงสุด 4–5 นิ้ว — จ่าย 2 AP = วิ่งดับเบิ้ล 8–10 นิ้ว
+                (แต่ยิงไม่ได้)
+              </p>
+            </div>
+            <div class="ap-card">
+              <div class="ap-card-head">
+                <span class="ap-card-name">Shoot / Attack</span>
+                <span class="ap-cost">1 AP</span>
+              </div>
+              <p>โจมตี 1 ครั้ง</p>
+            </div>
+            <div class="ap-card">
+              <div class="ap-card-head">
+                <span class="ap-card-name">Charge</span>
+                <span class="ap-cost">2 AP</span>
+              </div>
+              <p>ชาร์จเข้าหาศัตรูด้วยค่า M + 1D6 จนเข้าประชิด</p>
+            </div>
+            <div class="ap-card">
+              <div class="ap-card-head">
+                <span class="ap-card-name">Interact</span>
+                <span class="ap-cost">1 AP</span>
+              </div>
+              <p>เปิดหีบ, กู้ระเบิด, หรือยึดโทเค็นภารกิจ</p>
+            </div>
+            <div class="ap-card">
+              <div class="ap-card-head">
+                <span class="ap-card-name">Overwatch</span>
+                <span class="ap-cost">2 AP</span>
+              </div>
+              <p>
+                ยอมไม่ทำอะไรในเทิร์น แต่ประกาศ "เฝ้าระวัง" —
+                ถ้าเทิร์นถัดไปศัตรูเดินเข้าระยะสายตา ยิงสวนได้ทันที
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- §4 Cover -->
+        <section class="rules-section" id="rule-4">
+          <h3 class="rules-section-title">
+            <span class="rules-section-num">4</span>
+            กฎการต่อสู้ &amp; ที่กำบัง (Combat &amp; Cover)
+          </h3>
+          <p class="rules-intro">
+            บนสนาม 24×24 นิ้ว ที่มีโมเดลน้อย ชัยชนะวัดที่
+            <strong>"ใครใช้ที่กำบังได้ดีกว่า"</strong>
+          </p>
+          <ul class="rules-list">
+            <li>
+              <strong>Line of Sight (สายตา)</strong> —
+              ถ้าตึกหรือกำแพงทึบกั้นจนมองไม่เห็นเบสของศัตรู = ห้ามยิง
+            </li>
+            <li>
+              <strong>Light Cover</strong> (พุ่มไม้/รั้วไม้เตี้ย) —
+              ศัตรูได้โบนัสป้องกัน หรือทอยโจมตียากขึ้น +1
+            </li>
+            <li>
+              <strong>Heavy Cover</strong> (กำแพงอิฐ/ซากตึก) —
+              โบนัสป้องกันสูงมาก ทอยโจมตียากขึ้น +2 ถ้าเลือก Action
+              <strong>Hide (หมอบตระเตรียม)</strong>
+              จะไม่ถูกยิงได้เลย จนกว่าจะเดินอ้อมไปข้างหลังหรือข้างลำตัว
+            </li>
+          </ul>
+        </section>
+
+        <!-- §5 Missions -->
+        <section class="rules-section" id="rule-5">
+          <h3 class="rules-section-title">
+            <span class="rules-section-num">5</span>
+            ภารกิจ (Mission Objectives)
+          </h3>
+
+          <h4 class="mission-subtitle">ภารกิจหลัก (Primary Missions)</h4>
+          <p class="rules-intro">
+            ก่อนเริ่มเกม ทอยเต๋า D6 เลือกภารกิจหลัก 1 อย่าง — เป็นตัวตัดสินผลแพ้ชนะหลักของเกม
+          </p>
+          <div class="mission-grid">
+            <div class="mission-card">
+              <h4>Infiltration (เจาะระบบ)</h4>
+              <p>
+                มีคอมพิวเตอร์/เสาสัญญาณกลางสนาม 3 จุด — ยืนข้างๆ แล้วจ่าย 1 AP
+                เพื่อ "แฮกข้อมูล" ฝั่งไหนแฮกสะสมคะแนนได้มากกว่าใน 4 เทิร์น ชนะ สามารถแย่งแต้มได้ด้วยการกำจัด
+              </p>
+            </div>
+            <div class="mission-card">
+              <h4>Take and Hold (ยึดและรักษาพื้นที่)</h4>
+              <p>
+                ในช่วงสิ้นเทิร์น (End of Round) ของแต่ละรอบ ฝ่ายใดมีโมเดลยืนอยู่ในระยะ 2 นิ้วรอบจุด Marker มากกว่าอีกฝ่าย 
+                จะถือว่า "คุมจุดสำเร็จ" ได้รับจุดละ 1 แต้ม (จำกัดสูงสุดเทิร์นละ 2 แต้ม)
+              </p>
+            </div>
+            <div class="mission-card">
+              <h4>VIP Rescue (คุ้มกันตัวประกัน)</h4>
+              <p>
+                มีโมเดล VIP (ตัวที่ 11) วางกลางสนาม — ทั้งสองฝ่ายส่งทหารไปพา VIP
+                กลับ Spawn Point ของฝั่งตัวเองให้ได้
+              </p>
+            </div>
+            <div class="mission-card">
+              <h4>Scorched Earth (เผาทำลายฐาน)</h4>
+              <p>
+                ฝั่งบุกต้องพยายามเดินไปให้ถึงจุด Marker ในแดนของฝั่งตรงข้าม จากนั้นทำการ "วางระเบิดทำลายจุด" 
+                หากทำสำเร็จ จุดนั้นจะหายไปจากสนาม และฝั่งบุกได้แต้มจากฝ่ายกัน 3 แต้ม โดยฝ่ายป้องกันจะมีแต้มอยู่แล้ว
+              </p>
+            </div>
+          </div>
+
+          <div id="rule-5-secondary">
+            <h4 class="mission-subtitle">ภารกิจรอง (Secondary Missions)</h4>
+            <p class="rules-intro">
+              เลือกหรือสุ่มจั่วคนละ <strong>2–3 ใบ</strong> — ใช้เป็นกลยุทธ์แก้ทางทีมเกราะหนาหรือทีมยิงไกลได้ดีมาก
+              แต่ละคนแอบเลือกไว้ในใจ โดยไม่ต้องบอกอีกฝ่าย
+            </p>
+
+            <div class="mission-category purge">หมวดสายฆ่าปราบปราม (Purge Objectives)</div>
+            <div class="mission-grid">
+              <div class="mission-card purge">
+                <div class="mission-card-head">
+                  <div>
+                    <span class="mission-num">#5</span>
+                    <h4>Assassination (เด็ดหัวผู้นำ)</h4>
+                  </div>
+                  <span class="mission-points">+3 แต้ม</span>
+                </div>
+                <p>
+                  กำจัด Leader ของฝั่งตรงข้ามให้ได้ก่อนจบเกม — สำเร็จรับ 3 แต้มทันที
+                </p>
+              </div>
+              <div class="mission-card purge">
+                <div class="mission-card-head">
+                  <div>
+                    <span class="mission-num">#6</span>
+                    <h4>No Prisoners (ไม่จับตัวประกัน)</h4>
+                  </div>
+                  <span class="mission-points">+1 / Slain</span>
+                </div>
+                <p>
+                  ทุกครั้งที่ยูนิตศัตรูตาย (Slain) ได้ 1 แต้ม — เหมาะมากกับทีม Chaos หรือ Iron Juggernauts
+                  ที่มีโมเดลน้อย เพราะฆ่า 1 ตัวส่งผลกระทบสูงมาก
+                </p>
+              </div>
+              <div class="mission-card purge">
+                <div class="mission-card-head">
+                  <div>
+                    <span class="mission-num">#7</span>
+                    <h4>Bring It Down (ล้มยักษ์)</h4>
+                  </div>
+                  <span class="mission-points">+2 แต้ม</span>
+                </div>
+                <p>
+                  เลือกเป้าหมายโมเดลศัตรูที่มีฐานใหญ่ที่สุดในสนาม (เช่น 35mm หรือ 40mm)
+                  หากรุมรังแกหรือยิงจนตายสำเร็จ รับ 2 แต้ม
+                </p>
+              </div>
+            </div>
+
+            <div class="mission-category tactical">หมวดสายพริ้วยึดพื้นที่ (Tactical &amp; Maneuver)</div>
+            <div class="mission-grid">
+              <div class="mission-card tactical">
+                <div class="mission-card-head">
+                  <div>
+                    <span class="mission-num">#8</span>
+                    <h4>Behind Enemy Lines (ทะลวงแนวหลัง)</h4>
+                  </div>
+                  <span class="mission-points">+1 / เทิร์น</span>
+                </div>
+                <p>
+                  จบเทิร์น หากมีโมเดลอย่างน้อย 1 ตัวยืนใน Deployment Zone ของฝั่งตรงข้าม
+                  รับ 1 แต้ม — เหมาะทีมความเร็วสูงอย่าง Strigois
+                </p>
+              </div>
+              <div class="mission-card tactical">
+                <div class="mission-card-head">
+                  <div>
+                    <span class="mission-num">#9</span>
+                    <h4>Linebreaker (ฝ่าแนวกระสุน)</h4>
+                  </div>
+                  <span class="mission-points">+2 แต้ม</span>
+                </div>
+                <p>
+                  คล้ายภารกิจ #8 แต่ต้องมีโมเดลยืนในเขตแนวหลังศัตรูพร้อมกัน 2 ตัวขึ้นไป
+                  ตอนจบเทิร์น ถึงจะได้ 2 แต้ม
+                </p>
+              </div>
+              <div class="mission-card tactical">
+                <div class="mission-card-head">
+                  <div>
+                    <span class="mission-num">#10</span>
+                    <h4>Engage on All Fronts (กระจายกำลังคุมสนาม)</h4>
+                  </div>
+                  <span class="mission-points">+1 / เทิร์น</span>
+                </div>
+                <p>
+                  แบ่งสนาม 24×24 นิ้ว เป็น 4 ส่วนจตุรัส — จบเทิร์นหากมีโมเดลคุมอยู่
+                  อย่างน้อย 3 ส่วนไม่ซ้ำกัน รับ 1 แต้ม
+                </p>
+              </div>
+            </div>
+
+            <div class="mission-category shadow">หมวดสายลับลวงพราง (Shadow &amp; Operations)</div>
+            <div class="mission-grid">
+              <div class="mission-card shadow">
+                <div class="mission-card-head">
+                  <div>
+                    <span class="mission-num">#11</span>
+                    <h4>Raise the Banners (ปักธงประกาศชัย)</h4>
+                  </div>
+                  <span class="mission-points">+1 / สิ้นเทิร์น</span>
+                </div>
+                <p>
+                  เดินไปจุด Marker กลางสนามที่ไม่มีศัตรู จ่าย 1 AP เพื่อ "ปักธงประจำทีม"
+                  ตราบใดศัตรูยังไม่มารื้อธง ได้ 1 แต้มทุกสิ้นเทิร์น
+                </p>
+              </div>
+              <div class="mission-card shadow">
+                <div class="mission-card-head">
+                  <div>
+                    <span class="mission-num">#12</span>
+                    <h4>Subversion / Sabotage (วินาศกรรมสิ่งปลูกสร้าง)</h4>
+                  </div>
+                  <span class="mission-points">+2 แต้ม</span>
+                </div>
+                <p>
+                  ก่อนเริ่มเกม ชี้เป้าตึกหรือซากกำแพงชิ้นใหญ่กลางสนาม 1 ชิ้น —
+                  เดินไปติดสิ่งกีดขวางแล้วจ่าย 1 AP "ติดตั้งระเบิดเวลา" สำเร็จรับ 2 แต้มตอนจบเกม
+                </p>
+              </div>
+            </div>
+
+            <div class="rules-callout tip">
+              <strong>💡 Mission Setup:</strong>
+              ทอย D6 เลือกภารกิจหลัก 1 อย่าง จากนั้นแต่ละคนแอบเลือกภารกิจรองคนละ 2 อย่าง
+              (เช่น Lawmen เลือกเด็ดหัวผู้นำ + ปักธง, Chaos เลือกไม่จับตัวประกัน + ทะลวงแนวหลัง)
+              ทำให้ต่างฝ่ายเดาไม่ออกว่าศัตรูกำลังทำแต้มอะไร — หักเหลี่ยมเฉือนคมกันสนุกมาก!
+            </div>
+          </div>
+        </section>
+
+        <!-- §6 Combat System -->
+        <section class="rules-section" id="rule-6">
+          <h3 class="rules-section-title">
+            <span class="rules-section-num">6</span>
+            ระบบการโจมตี (Combat System)
+          </h3>
+          <p class="rules-intro">
+            ใช้เต๋า D6 เป็นหลัก แบ่งเป็น <strong>การยิงระยะไกล</strong> และ
+            <strong>การสู้ประชิด</strong>
+          </p>
+
+          <h4
+            class="rules-section-title"
+            style="font-size: 0.78rem; margin-top: 1rem"
+          >
+            [A] การโจมตีระยะไกล (Shooting)
+          </h4>
+          <p class="rules-intro">
+            เช็ค <strong>Line of Sight</strong> และ
+            <strong>ระยะปืน</strong> (ปืนพก 8 นิ้ว, ไรเฟิล 12 นิ้ว) ก่อน
+          </p>
+          <div class="combat-flow">
+            <div class="combat-flow-step">
+              <span class="combat-flow-num">1</span>
+              <div class="combat-flow-body">
+                <h4>Hit Roll — ทอยโดนไหม?</h4>
+                <p>
+                  ทอย D6 ให้ ≥ ค่าแม่นยำ (Ranged Skill) เช่น 4+ = ได้ 4, 5, 6
+                  <br />Cover: ศัตรูหลังกำแพงหนา → ยากขึ้น +1 (4+ กลายเป็น 5+)
+                </p>
+              </div>
+            </div>
+            <div class="combat-flow-step">
+              <span class="combat-flow-num">2</span>
+              <div class="combat-flow-body">
+                <h4>Save Roll — ทอยป้องกัน</h4>
+                <p>
+                  ถ้าโดน ฝั่งรับทอยตาม Armor Save (เช่น เกราะหนัก 4+) ผ่าน =
+                  กระสุนเด้ง ไม่เสียเลือด
+                </p>
+              </div>
+            </div>
+            <div class="combat-flow-step">
+              <span class="combat-flow-num">3</span>
+              <div class="combat-flow-body">
+                <h4>Damage — คิดดาเมจ</h4>
+                <p>
+                  Save พลาด → หัก HP ตามความแรงอาวุธ (ปืนทั่วไป 1, ปืนใหญ่ 2)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <h4
+            class="rules-section-title"
+            style="font-size: 0.78rem; margin-top: 1.25rem"
+          >
+            [B] การต่อสู้ประชิด &amp; ปัดป้องสวนกลับ (Parry &amp; Counter)
+          </h4>
+          <p class="rules-intro">
+            ใช้แต้มรวมของฝั่งรับที่ชนะเปลี่ยนเป็นดาเมจสวน —
+            ฝั่งรับต้องได้แต้มรวม <strong>มากกว่า</strong> ฝั่งบุก
+          </p>
+          <ol class="rules-steps">
+            <li>
+              ฝั่งบุก (A) และฝั่งรับ (B) ทอย D6 พร้อมกัน (หรือตามจำนวนลูกอาวุธ)
+            </li>
+            <li>
+              นำหน้าเต๋า + ค่าประชิด (Melee Stat) ของแต่ละฝ่าย =
+              <strong>แต้มรวม</strong>
+            </li>
+            <li>
+              <strong>A &gt; B</strong> → A ฟันโดน → B ทอย Armor Save ตามปกติ<br />
+              <strong>B &gt; A</strong> → B ปัดอาวุธทิ้ง + สวนกลับ 1 ดาเมจ (A
+              ไม่มีสิทธิ์ Save)<br />
+              <strong>A = B</strong> → เจ๊ากัน ไม่มีใครโดนดาเมจ
+            </li>
+          </ol>
+          <div class="rules-example">
+            <div class="rules-example-title">ตัวอย่าง</div>
+            A (+1 Melee) ทอย 4 → รวม 5 &nbsp;|&nbsp; B (+2 Melee) ทอย 5 → รวม
+            7<br />
+            B ชนะ → ปัดดาบ A ทิ้ง แล้วแทงสวน 1 ดาเมจทันที!
+          </div>
+        </section>
+
+        <!-- §7 Retreat -->
+        <section class="rules-section" id="rule-7">
+          <h3 class="rules-section-title">
+            <span class="rules-section-num">7</span>
+            การถอยกลับ (Retreat Test)
+          </h3>
+          <ol class="rules-steps">
+            <li>จ่าย <strong>1 AP</strong> เพื่อประกาศถอยกลับ</li>
+            <li>
+              ทอย D6 1 ลูก — เกณฑ์สำเร็จ <strong>4+</strong>
+              (นำค่า Move หรือความสามารถพิเศษมาบวกได้ตามดีไซน์)
+            </li>
+            <li>
+              <strong>4 ขึ้นไป (สำเร็จ)</strong> — สลัดหลุด ถอยห่างตามระยะ Move
+              ปกติ ไม่เจ็บตัว<br />
+              <strong>ต่ำกว่า 4 (ล้มเหลว)</strong> — โดนฟันสวนเต็มๆ (1–2 ดาเมจ)
+              ถูกล็อกอยู่ที่เดิม ห้ามหนี
+            </li>
+          </ol>
+          <div class="rules-callout">ล้มเหลว = เสีย 1 AP ฟรีๆ แถมเจ็บตัว</div>
+        </section>
+
+        <!-- §8 Multi-shot -->
+        <section class="rules-section" id="rule-8">
+          <h3 class="rules-section-title">
+            <span class="rules-section-num">8</span>
+            การทอยเต๋าหลายลูก (Multi-Shot / Burst)
+          </h3>
+          <ol class="rules-steps">
+            <li>
+              <strong>ฝั่งโจมตีทอยพร้อมกัน</strong> — หยิบ D6 ตามจำนวนลูก (2
+              หรือ 3) ทอยใน Action เดียว
+            </li>
+            <li>
+              <strong>คัดลูกที่โดน (Hit)</strong> — ลูกไหนถึงเกณฑ์ Hit นับ 1
+              Hit, ลูกไม่ถึงปัดตก
+            </li>
+            <li>
+              <strong>ฝั่งป้องกันทอย Save แยกตาม Hit</strong> — ทอย Armor Save
+              เท่ากับจำนวน Hit (ไม่ใช่ลูกเดียวกันทั้งหมด)
+            </li>
+          </ol>
+
+          <h4
+            class="rules-section-title"
+            style="font-size: 0.78rem; margin-top: 1rem"
+          >
+            เจาะเกราะ / Armor Piercing (Critical)
+          </h4>
+          <p class="rules-intro">
+            ลูกไหนที่ทอยโจมตีได้ <strong>6</strong> → ฝั่งป้องกันไม่มีสิทธิ์ทอย
+            Save (ดาเมจทะลุทันที)
+          </p>
+          <div class="rules-example">
+            <div class="rules-example-title">
+              ตัวอย่าง — Heavy Bolter ยิง 3 ลูก (เกณฑ์ 3+)
+            </div>
+            ทอยได้ [3], [4], [6] → 3 Hit, ลูก [6] = Critical<br />
+            ฝั่งป้องกันทอย Save แค่ 2 ลูก (สำหรับ 3 และ 4)<br />
+            ลูก 6 หัก HP ทันที ไม่ต้องทอยกัน
+          </div>
+        </section>
+
+        <!-- §9 Weapons -->
+        <section class="rules-section" id="rule-9">
+          <h3 class="rules-section-title">
+            <span class="rules-section-num">9</span>
+            ประเภทอาวุธ &amp; บาลานซ์
+          </h3>
+          <table class="weapon-table">
+            <thead>
+              <tr>
+                <th>ประเภท</th>
+                <th>ทอยเต๋า</th>
+                <th>ดาเมจ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Melee มือเดียว (Single)</td>
+                <td>1 ลูก</td>
+                <td>1–2 ดาเมจ</td>
+              </tr>
+              <tr>
+                <td>อาวุธคู่ (Dual Wield)</td>
+                <td>2 ลูก</td>
+                <td>ลูกละ 1 — เน้นความถี่</td>
+              </tr>
+              <tr>
+                <td>อาวุธ 2 มือ (Heavy)</td>
+                <td>1 ลูก</td>
+                <td>3 ดาเมจ หรือหักล้างเกราะ</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="rules-callout tip">
+            <strong>💡 เคล็ดลับ:</strong>
+            บนสนาม 24×24 นิ้ว กับระบบสลับกันเดิน — ใช้ตารางนี้สรุปใน Rulebook
+            จะช่วยให้เกมสนุกและไม่สับสน
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="imperial-footer">
+      ⚙ Adeptus Administratum — Combat Reference v.M41 ⚙
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+      const HL_STORAGE_KEY = "warband-highlight-tabs";
+      const HL_DEFAULT = { red: "", blue: "" };
+
+      function unitPortraitHtml(u) {
+        const src = u.imageUrl || PLACEHOLDER_IMAGE;
+        const placeholder = !u.imageUrl;
+        return `<div class="unit-portrait${placeholder ? " is-placeholder" : ""}">
+      <img src="${src}" alt="${u.name}" loading="lazy" data-fallback="${PLACEHOLDER_IMAGE}" onerror="if(this.src!==this.dataset.fallback)this.src=this.dataset.fallback">
+    </div>`;
+      }
+
+      function teamTraitHtml(team) {
+        if (!team.teamTrait) return "";
+        const t = team.teamTrait;
+        const points = t.points || (t.detail ? [t.detail] : []);
+        if (!points.length) return "";
+        const bullets = points.map((p) => `<li>${p}</li>`).join("");
+        return `<div class="team-trait">
+      <div class="team-trait-title"><span class="team-trait-label">Team Trait</span>⚜ ${t.name}</div>
+      <ul class="team-trait-points">${bullets}</ul>
+    </div>`;
+      }
+
+      function weaponRowHtml(w) {
+        const typeClass = w.type === "Ranged" ? "wt-ranged" : "wt-melee";
+        const typeLabel = w.type === "Ranged" ? "ไกล" : "ประชิด";
+        const stats = w.range
+          ? `${w.range}" · ${w.hit} · ดมจ ${w.dmg}`
+          : `${w.bonus} · ดมจ ${w.dmg}`;
+        return `<div class="weapon-row">
+      <span class="weapon-type ${typeClass}">${typeLabel}</span>
+      <span class="weapon-body"><span class="weapon-name">${w.name}</span><span class="weapon-stats">${stats}</span></span>
+    </div>`;
+      }
+
+      function skillBlockHtml(u) {
+        if (u.skill) {
+          return `<div class="skill-box"><div class="skill-title">⚔ ${u.skill}</div><div class="skill-desc">${u.skillDesc}</div></div>`;
+        }
+        if (u.skillDesc) {
+          return `<div class="unit-note">${u.skillDesc}</div>`;
+        }
+        return "";
+      }
+
+      const tabsEl = document.getElementById("tabs");
+      const panelsEl = document.getElementById("panels");
+      let highlightTabs = loadHighlightTabs();
+      let activeTeamId = teams[0].id;
+
+      function loadHighlightTabs() {
+        try {
+          const saved = localStorage.getItem(HL_STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            return {
+              red: parsed.red || null,
+              blue: parsed.blue || null,
+            };
+          }
+        } catch (_) {}
+        return { ...HL_DEFAULT };
+      }
+
+      function saveHighlightTabs() {
+        localStorage.setItem(HL_STORAGE_KEY, JSON.stringify(highlightTabs));
+      }
+
+      function tabHighlightClass(teamId) {
+        let cls = "";
+        if (highlightTabs.red && teamId === highlightTabs.red) cls += " hl-red";
+        if (highlightTabs.blue && teamId === highlightTabs.blue)
+          cls += " hl-blue";
+        return cls;
+      }
+
+      function switchTab(teamId) {
+        activeTeamId = teamId;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.teamId === teamId);
+        });
+        document.querySelectorAll(".team-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === "panel-" + teamId);
+        });
+      }
+
+      function renderTabs() {
+        tabsEl.innerHTML = "";
+        teams.forEach((team) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.teamId = team.id;
+          btn.className =
+            "tab-btn" +
+            (team.id === activeTeamId ? " active" : "") +
+            tabHighlightClass(team.id);
+          btn.textContent = team.name;
+          btn.onclick = () => switchTab(team.id);
+          tabsEl.appendChild(btn);
+        });
+      }
+
+      function renderPanels() {
+        panelsEl.innerHTML = "";
+        teams.forEach((team) => {
+          const panel = document.createElement("div");
+          panel.className =
+            "team-panel" + (team.id === activeTeamId ? " active" : "");
+          panel.id = "panel-" + team.id;
+
+          const bc = badgeColors[team.color] || badgeColors.gray;
+
+          let html = `<div class="team-header">
+    <div class="team-header-row">
+      <span class="team-name">${team.name}</span>
+      <span class="team-badge" style="background:${bc.bg};color:${bc.fg};border-color:${bc.border}">${team.units.length} ตัวละคร</span>
+    </div>
+    ${teamTraitHtml(team)}
+  </div><div class="unit-grid">`;
+
+          team.units.forEach((u) => {
+            const roleClass =
+              u.role === "Leader"
+                ? "role-leader"
+                : u.role === "Specialist"
+                  ? "role-specialist"
+                  : "role-main";
+            const roleTh =
+              u.role === "Leader"
+                ? "ผู้นำ"
+                : u.role === "Specialist"
+                  ? "สเปเชียลลิสต์"
+                  : "ทหารหลัก";
+            const wHtml = u.weapons.map(weaponRowHtml).join("");
+            const skillHtml = skillBlockHtml(u);
+            html += `<div class="unit-card">
+      <span class="unit-role ${roleClass}">${roleTh}</span>
+      <div class="unit-name">${u.name}</div>
+      ${unitPortraitHtml(u)}
+      <div class="stats">
+        <div class="stat-box"><span class="stat-label">MOVE</span><span class="stat-val">${u.move}"</span></div>
+        <div class="stat-box"><span class="stat-label">HP</span><span class="stat-val">${u.hp}</span></div>
+        <div class="stat-box"><span class="stat-label">SAVE</span><span class="stat-val">${u.save}</span></div>
+      </div>
+      <div class="weapons">${wHtml}</div>
+      ${skillHtml}
+    </div>`;
+          });
+
+          html += "</div>";
+          panel.innerHTML = html;
+          panelsEl.appendChild(panel);
+        });
+      }
+
+      function showToast(msg, isError) {
+        const toast = document.getElementById("hl-toast");
+        toast.textContent = msg;
+        toast.className = "hl-toast show" + (isError ? " error" : "");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(
+          () => toast.classList.remove("show"),
+          2500,
+        );
+      }
+
+      function fillSelectOptions() {
+        const redSel = document.getElementById("hl-red");
+        const blueSel = document.getElementById("hl-blue");
+        const noneOpt = '<option value="">— ไม่เลือก —</option>';
+        const teamOpts = teams
+          .map((t) => `<option value="${t.id}">${t.name}</option>`)
+          .join("");
+        redSel.innerHTML = noneOpt + teamOpts;
+        blueSel.innerHTML = noneOpt + teamOpts;
+        redSel.value = highlightTabs.red || "";
+        blueSel.value = highlightTabs.blue || "";
+      }
+
+      function applyHighlightFromUI() {
+        const red = document.getElementById("hl-red").value || null;
+        const blue = document.getElementById("hl-blue").value || null;
+
+        if (red && blue && red === blue) {
+          showToast("ไม่สามารถเลือกทีมเดียวกันทั้งสองสีได้", true);
+          return;
+        }
+
+        highlightTabs = { red, blue };
+        saveHighlightTabs();
+        renderTabs();
+        showToast("บันทึกการตั้งค่าแล้ว");
+      }
+
+      function resetHighlight() {
+        highlightTabs = { ...HL_DEFAULT };
+        saveHighlightTabs();
+        fillSelectOptions();
+        renderTabs();
+        showToast("รีเซ็ตเป็นค่าเริ่มต้นแล้ว");
+      }
+
+      function initHighlightSettings() {
+        const settingsEl = document.getElementById("hl-settings");
+        const toggleBtn = document.getElementById("hl-toggle");
+
+        toggleBtn.onclick = () => {
+          const open = settingsEl.classList.toggle("open");
+          toggleBtn.setAttribute("aria-expanded", open);
+        };
+
+        fillSelectOptions();
+
+        document.getElementById("hl-apply").onclick = applyHighlightFromUI;
+        document.getElementById("hl-reset").onclick = resetHighlight;
+
+        document.getElementById("hl-red").onchange = () => {
+          const red = document.getElementById("hl-red").value;
+          const blue = document.getElementById("hl-blue").value;
+          if (red && red === blue)
+            document.getElementById("hl-blue").value = "";
+        };
+        document.getElementById("hl-blue").onchange = () => {
+          const red = document.getElementById("hl-red").value;
+          const blue = document.getElementById("hl-blue").value;
+          if (blue && red === blue)
+            document.getElementById("hl-red").value = "";
+        };
+      }
+
+      renderPanels();
+      renderTabs();
+      initHighlightSettings();
+
+      /* ── Main view switch (Datasheet / Rules) ── */
+      const VIEW_STORAGE_KEY = "warband-main-view";
+      const navBtns = document.querySelectorAll(".main-nav-btn");
+      const viewDatasheet = document.getElementById("view-datasheet");
+      const viewRules = document.getElementById("view-rules");
+      const hlSettings = document.getElementById("hl-settings");
+
+      function switchMainView(view) {
+        const isRules = view === "rules";
+        navBtns.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.view === view);
+        });
+        viewDatasheet.classList.toggle("active", !isRules);
+        viewRules.classList.toggle("active", isRules);
+        if (hlSettings) hlSettings.style.display = isRules ? "none" : "";
+        try {
+          localStorage.setItem(VIEW_STORAGE_KEY, view);
+        } catch (_) {}
+      }
+
+      navBtns.forEach((btn) => {
+        btn.onclick = () => switchMainView(btn.dataset.view);
+      });
+
+      try {
+        const saved = localStorage.getItem(VIEW_STORAGE_KEY);
+        if (saved === "rules") switchMainView("rules");
+      } catch (_) {}
+    </script>
+  </body>
+</html>
